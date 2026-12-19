@@ -37,12 +37,13 @@ const hasValidHost = (value) => {
   // IPv6 hosts are bracketed and skip these checks.
   if (!parts || parts.host.startsWith('[')) return true;
 
-  const labels = parts.host.split('.');
+  // One trailing dot marks a fully qualified name and is not a label.
+  const host = parts.host.endsWith('.') ? parts.host.slice(0, -1) : parts.host;
+  const labels = host.split('.');
   // Exactly four groups of digits is an IPv4 address.
   if (labels.length === 4 && labels.every((label) => /^\d+$/.test(label))) {
     return labels.every(isValidOctet);
   }
-  // A trailing dot leaves an empty last label, which is allowed.
   return labels.every(
     (label) => !label.startsWith('-') && !label.endsWith('-')
   );

@@ -1081,7 +1081,8 @@ describe('Snap Validate Tests', () => {
       'https://例え.jp',
       'HTTPS://EXAMPLE.COM',
       'http://1.2.3',
-      'http://1.2.3.4.5'
+      'http://1.2.3.4.5',
+      'http://1.2.3.4./'
     ])('accepts a valid host in %s', (value) => {
       expect(validators.url(value).validate().isValid).toBe(true);
     });
@@ -1093,6 +1094,8 @@ describe('Snap Validate Tests', () => {
       'http://example.-sub.com',
       'http://sub-.example.com/',
       'http://999.999.999.999',
+      'http://999.999.999.999.',
+      'http://256.1.1.1./',
       'http://256.1.1.1',
       'http://1.2.3.999',
       'http://01.02.03.04',
