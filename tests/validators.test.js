@@ -203,6 +203,14 @@ describe('Snap Validate Tests', () => {
       expect(result.errors).toContain('Email is required');
     });
 
+    test('should reject non-string values without crashing in transform', () => {
+      for (const value of [123, true, {}]) {
+        const result = validators.email(value).validate();
+        expect(result.isValid).toBe(false);
+        expect(result.errors).toEqual(['Invalid email format']);
+      }
+    });
+
     test('should reject double dots in the local part', () => {
       const result = validators.email('a..b@example.com').validate();
       expect(result.isValid).toBe(false);
